@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8fa">
+  <title>Sign in | Northstar People</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="login-page">
+  <main class="login-layout">
+    <section class="login-brand">
+      <a class="brand brand-light" href="index.html"><span class="brand-mark">N</span> northstar<span class="brand-soft">/people</span></a>
+    </section>
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="login-heading">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2 id="login-title">Sign in to Northstar</h2>
+        <p>Use your demo account to open the right workspace.</p>
+      </div>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="e.g. employee" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <button class="button button-primary button-full" type="submit">Continue <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="message" class="form-message" role="status" aria-live="polite"></p>
+      <div class="demo-box">
+        <p class="demo-title">DEMO SIGN-INS</p>
+        <p><strong>Administrator</strong><span>admin / admin123</span></p>
+        <p><strong>Manager</strong><span>manager / manager123</span></p>
+        <p><strong>Employee</strong><span>employee / employee123</span></p>
+      </div>
+      <p class="security-note">Sample app · data is saved in this browser only</p>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
+  <script>
+    const savedSession = getSession();
+    if (savedSession) {
+      openDashboard(savedSession.role);
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const session = login(username, password);
+      const message = document.getElementById("message");
+
+      if (session) {
+        openDashboard(session.role);
+      } else {
+        message.textContent = "We couldn't sign you in with those details.";
+        message.classList.add("is-error");
+      }
+    });
+  </script>
+</body>
+</html>

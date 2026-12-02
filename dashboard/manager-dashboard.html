@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team workspace | Northstar People</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-role="manager">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand brand-light" href="manager-dashboard.html"><span class="brand-mark">N</span> northstar<span class="brand-soft">/people</span></a>
+      <nav id="app-nav" aria-label="Workspace navigation"></nav>
+      <div class="sidebar-foot top-account">
+        <span class="table-avatar" id="account-avatar"></span>
+        <span><strong id="account-name"></strong><small id="account-role"></small></span>
+        <button class="button button-outline" id="logout" type="button">Sign out</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <p class="toast" id="app-message" role="status" aria-live="polite"></p>
+      <div class="page-content" id="dashboard-content"></div>
+    </main>
+  </div>
+  <script src="../js/auth.js"></script>
+  <script src="../js/employees.js"></script>
+</body>
+</html>
